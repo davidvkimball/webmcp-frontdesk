@@ -11,10 +11,10 @@
  * a page one click away has been cut rather than reworded.
  */
 import Layout from '@layouts/Layout.astro';
-import { getEntry } from 'astro:content';
+import { getSiteSettings } from '@lib/settings';
 import { BUSINESS, HOURS, SERVICES, AREA } from '@lib/business';
 
-const settings = await getEntry('settings', 'site');
+const settings = await getSiteSettings();
 const { siteName } = settings.data;
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -618,7 +618,7 @@ const coreTowns = [
       .then((r) => r.json())
       .then((data) => {
         for (const day of data.days ?? []) {
-          const open = (day.slots ?? []).find((s) => s.status === 'open');
+          const open = (day.slots ?? []).find((s: { status: string }) => s.status === 'open');
           if (!open) continue;
           const when = day.isToday ? 'today' : day.weekday;
           value.textContent = `${when}, ${open.window}`;

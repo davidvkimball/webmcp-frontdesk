@@ -19,9 +19,9 @@
  * arrives within one poll of load either way.
  */
 import Layout from '@layouts/Layout.astro';
-import { getEntry } from 'astro:content';
+import { getSiteSettings } from '@lib/settings';
 
-const settings = await getEntry('settings', 'site');
+const settings = await getSiteSettings();
 const { siteName } = settings.data;
 ---
 
@@ -227,9 +227,12 @@ const { siteName } = settings.data;
   }
 
   function start() {
-    const boardEl = document.getElementById('dsp-board');
-    const barEl = document.getElementById('dsp-bar');
-    if (!boardEl || !barEl) return () => {};
+    const foundBoard = document.getElementById('dsp-board');
+    const foundBar = document.getElementById('dsp-bar');
+    if (!foundBoard || !foundBar) return () => {};
+    // Rebound as non-null so the nested function declarations below keep the narrowing.
+    const boardEl: HTMLElement = foundBoard;
+    const barEl: HTMLElement = foundBar;
 
     const ageEl = document.getElementById('dsp-age');
     const clockEl = document.getElementById('dsp-clock');

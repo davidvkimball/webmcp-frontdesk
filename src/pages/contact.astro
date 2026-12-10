@@ -32,10 +32,10 @@
  * matches against lives in Layout.astro for build-time detection.
  */
 import Layout from '@layouts/Layout.astro';
-import { getEntry } from 'astro:content';
+import { getSiteSettings } from '@lib/settings';
 import { BUSINESS, HOURS } from '@lib/business';
 
-const settings = await getEntry('settings', 'site');
+const settings = await getSiteSettings();
 const { siteName } = settings.data;
 
 const telHref = `tel:+1${BUSINESS.phone.replace(/\D/g, '')}`;

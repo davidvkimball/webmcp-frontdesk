@@ -7,10 +7,10 @@
  * be in one band on the page and another band in a tool response.
  */
 import Layout from '@layouts/Layout.astro';
-import { getEntry } from 'astro:content';
+import { getSiteSettings } from '@lib/settings';
 import { BUSINESS, AREA, PLACES, BASE_POINT, milesBetween, coverageFor } from '@lib/business';
 
-const settings = await getEntry('settings', 'site');
+const settings = await getSiteSettings();
 const { siteName } = settings.data;
 
 const telHref = `tel:+1${BUSINESS.phone.replace(/\D/g, '')}`;

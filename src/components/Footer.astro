@@ -12,10 +12,10 @@
  * The dispatch board is added to the link list because it is a real page and
  * the home page is currently the only route to it.
  */
-import { getEntry } from 'astro:content';
+import { getSiteSettings } from '@lib/settings';
 import { BUSINESS } from '@lib/business';
 
-const settings = await getEntry('settings', 'site');
+const settings = await getSiteSettings();
 const { footer, header, siteName } = settings.data;
 const year = new Date().getFullYear();
 

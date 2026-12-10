@@ -7,9 +7,9 @@
  * request, no layout shift, and it inherits colour from CSS so it works in
  * any theme. The starter's CMS-image logo branch is gone with the CMS.
  */
-import { getEntry } from 'astro:content';
+import { getSiteSettings } from '@lib/settings';
 
-const settings = await getEntry('settings', 'site');
+const settings = await getSiteSettings();
 const { header, siteName } = settings.data;
 const currentPath = Astro.url.pathname;
 ---

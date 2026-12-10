@@ -8,10 +8,10 @@
  * plausible fake would be a fake licence presented as real.
  */
 import Layout from '@layouts/Layout.astro';
-import { getEntry } from 'astro:content';
+import { getSiteSettings } from '@lib/settings';
 import { BUSINESS, HOURS, AREA } from '@lib/business';
 
-const settings = await getEntry('settings', 'site');
+const settings = await getSiteSettings();
 const { siteName } = settings.data;
 
 const telHref = `tel:+1${BUSINESS.phone.replace(/\D/g, '')}`;
